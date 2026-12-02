@@ -42,6 +42,7 @@ $tanggal = trim((string) ($_POST['tanggal'] ?? ''));
 $minat = $_POST['minat'] ?? [];
 $pesanKesalahan = '';
 
+$errors = []; 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 //F.2: Memeriksa kelengkapan data

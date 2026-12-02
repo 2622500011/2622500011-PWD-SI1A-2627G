@@ -9,3 +9,4 @@ PERSIAPAN PENGEMBANGAN P12
 MENYIAPKAN PEMROSESAN DAN VALIDASI DATA FORMULIR 
 
 - mengaktifkan session pada halaman utama P12
+- menambahkan pemeriksaan metode POST pada P12
