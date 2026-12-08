@@ -122,6 +122,11 @@ $pesan = is_string($_POST["pesan"] ?? null)
     $errors[] = "Pesan harus diisi dan maksimal 300 karakter."; 
   } 
 
+  // Menyiapkan kueri INSERT. 
+$sqlInsert = "INSERT INTO tbl_kontak_nim 
+              (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) 
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
 // P11: pengujian sementara hasil pengambilan data.
 /*echo "<pre>";
 var_dump($dataKontak);

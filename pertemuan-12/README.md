@@ -14,3 +14,8 @@ MENYIAPKAN PEMROSESAN DAN VALIDASI DATA FORMULIR
 - menerapkan validasi sisi peladen pada formulir P12
 - mengolah dan memvalidasi pilihan checkbox P12
 - menguji validasi dan normalisasi data formulir P12
+
+MENGIMPLEMENTASIKAN PENYIMPANAN DATA MENGGUNAKAN MYSQLI PREPARED 
+STATEMENT 
+
+- menentukan kueri INSERT data kontak P12
