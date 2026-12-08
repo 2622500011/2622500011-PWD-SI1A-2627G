@@ -11,3 +11,4 @@ MENYIAPKAN PEMROSESAN DAN VALIDASI DATA FORMULIR
 - mengaktifkan session pada halaman utama P12
 - menambahkan pemeriksaan metode POST pada P12
 - mengambil dan menormalisasi data formulir P12
+- menerapkan validasi sisi peladen pada formulir P12
