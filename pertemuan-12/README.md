@@ -12,3 +12,4 @@ MENYIAPKAN PEMROSESAN DAN VALIDASI DATA FORMULIR
 - menambahkan pemeriksaan metode POST pada P12
 - mengambil dan menormalisasi data formulir P12
 - menerapkan validasi sisi peladen pada formulir P12
+- mengolah dan memvalidasi pilihan checkbox P12
