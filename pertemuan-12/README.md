@@ -21,3 +21,4 @@ STATEMENT
 - menentukan kueri INSERT data kontak P12
 - menyiapkan statement INSERT menggunakan mysqli_prepare
 - mengikat parameter kueri INSERT menggunakan MySQLi
+- menjalankan kueri INSERT menggunakan MySQLi
