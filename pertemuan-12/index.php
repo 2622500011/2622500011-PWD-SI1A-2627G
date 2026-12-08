@@ -122,10 +122,21 @@ $pesan = is_string($_POST["pesan"] ?? null)
     $errors[] = "Pesan harus diisi dan maksimal 300 karakter."; 
   } 
 
+   if (count($errors) > 0) { 
+    // Menyimpan pesan kesalahan dan input lama ke session. 
+    $_SESSION["form_errors"] = $errors; 
+    $_SESSION["old_input"] = $oldInput; 
+    unset($_SESSION["status_validasi"]); 
+  } else { 
+    // Menggabungkan pilihan minat menjadi satu teks. 
+    $minat = implode(", ", $minatValid); 
+
   // Menyiapkan kueri INSERT. 
 $sqlInsert = "INSERT INTO tbl_kontak_nim 
               (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) 
               VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+$stmt = mysqli_prepare($koneksi, $sqlInsert); 
 
 // P11: pengujian sementara hasil pengambilan data.
 /*echo "<pre>";

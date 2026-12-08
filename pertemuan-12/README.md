@@ -19,3 +19,4 @@ MENGIMPLEMENTASIKAN PENYIMPANAN DATA MENGGUNAKAN MYSQLI PREPARED
 STATEMENT 
 
 - menentukan kueri INSERT data kontak P12
+- menyiapkan statement INSERT menggunakan mysqli_prepare
