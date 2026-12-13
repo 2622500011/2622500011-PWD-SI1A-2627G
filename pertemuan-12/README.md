@@ -22,3 +22,4 @@ STATEMENT
 - menyiapkan statement INSERT menggunakan mysqli_prepare
 - mengikat parameter kueri INSERT menggunakan MySQLi
 - menjalankan kueri INSERT menggunakan MySQLi
+- mengolah dan memvalidasi pilihan checkbox P12
