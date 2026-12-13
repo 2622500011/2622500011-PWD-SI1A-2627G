@@ -164,7 +164,7 @@ mysqli_stmt_bind_param(
   $pesan 
 ); 
 
- // Menjalankan kueri INSERT. 
+  // Menjalankan kueri INSERT. 
       if (mysqli_stmt_execute($stmt)) { 
         $_SESSION["status_validasi"] = 
           "Data berhasil disimpan ke database."; 
@@ -179,16 +179,17 @@ mysqli_stmt_bind_param(
         $_SESSION["old_input"] = $oldInput; 
         unset($_SESSION["status_validasi"]); 
       } 
-
-mysqli_stmt_close($stmt); 
-   else { 
+ 
+      mysqli_stmt_close($stmt); 
+    } else { 
       $_SESSION["form_errors"] = [ 
         "Kueri penyimpanan data gagal disiapkan." 
       ]; 
  
       $_SESSION["old_input"] = $oldInput; 
       unset($_SESSION["status_validasi"]); 
-    }
+    } 
+  } 
     
 header("Location: index.php#contact"); 
   exit; 
