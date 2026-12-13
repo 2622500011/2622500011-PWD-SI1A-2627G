@@ -168,6 +168,8 @@ mysqli_stmt_bind_param(
         unset($_SESSION["status_validasi"]); 
       } 
 
+mysqli_stmt_close($stmt); 
+
 // P11: pengujian sementara hasil pengambilan data.
 /*echo "<pre>";
 var_dump($dataKontak);
