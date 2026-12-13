@@ -122,6 +122,18 @@ $pesan = is_string($_POST["pesan"] ?? null)
     $errors[] = "Pesan harus diisi dan maksimal 300 karakter."; 
   } 
 
+   // Menyimpan input untuk ditampilkan kembali jika validasi gagal. 
+  $oldInput = [ 
+    "nama" => $nama, 
+    "email" => $email, 
+    "semester" => $semesterForm, 
+    "tanggal" => $tanggal, 
+    "jenis_pesan" => $jenisPesan, 
+    "minat" => $minatValid, 
+    "prodi" => $prodi, 
+    "pesan" => $pesan 
+  ]; 
+
    if (count($errors) > 0) { 
     // Menyimpan pesan kesalahan dan input lama ke session. 
     $_SESSION["form_errors"] = $errors; 
@@ -169,92 +181,27 @@ mysqli_stmt_bind_param(
       } 
 
 mysqli_stmt_close($stmt); 
+  } else { 
+      $_SESSION["form_errors"] = [ 
+        "Kueri penyimpanan data gagal disiapkan." 
+      ]; 
+ 
+      $_SESSION["old_input"] = $oldInput; 
+      unset($_SESSION["status_validasi"]); 
+    }
+    
+header("Location: index.php#contact"); 
+  exit; 
 
-// P11: pengujian sementara hasil pengambilan data.
-/*echo "<pre>";
-var_dump($dataKontak);
-echo "</pre>";*/
-
-// P7: penggunaan POST 
-if (isset($_POST['nama'])) {
-    $nama = $_POST['nama'] ?? '';
-}
-
-// F.5: Normalisasi data masukan
-$nama = trim((string) ($_POST['nama'] ?? ''));
-$email = trim((string) ($_POST['email'] ?? ''));
-$semesterForm = trim((string) ($_POST['semester'] ?? ''));
-$jenisPesan = trim((string) ($_POST['jenis_pesan'] ?? ''));
-$prodi = trim((string) ($_POST['prodi'] ?? ''));
-$pesan = trim((string) ($_POST['pesan'] ?? ''));
-$tanggal = trim((string) ($_POST['tanggal'] ?? ''));
-$minat = $_POST['minat'] ?? [];
-$pesanKesalahan = '';
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-//F.2: Memeriksa kelengkapan data
-
-    if (trim($nama ?? '') === '') {
-        $pesanKesalahan .= 'Nama lengkap wajib diisi. ';
-    }
-    if (trim($email) === '') {
-        $pesanKesalahan .= 'Email wajib diisi. ';
-    }
-    if (trim($semesterForm) === '') {
-        $pesanKesalahan .= 'Semester wajib diisi. ';
-    }
-    if (trim($tanggal) === '') {
-        $pesanKesalahan .= 'Tanggal kunjungan wajib diisi. ';
-    }
-    if ($jenisPesan === '') {
-        $pesanKesalahan .= 'Jenis pesan wajib dipilih. ';
-    }
-    if ($prodi === '') {
-        $pesanKesalahan .= 'Program studi wajib dipilih. ';
-    }
-    if (trim($pesan) === '') {
-        $pesanKesalahan .= 'Pesan wajib diisi. ';
-    }
-    if (empty($minat)) {
-        $pesanKesalahan .= 'Minat wajib dipilih minimal satu. ';
-    }
-    if (trim($semesterForm) !== '') {
-        $semesterValid = filter_var(
-            $semesterForm,
-            FILTER_VALIDATE_INT
-        );
-    if (
-        $semesterValid === false ||
-        $semesterValid < 1 ||
-        $semesterValid > 14
-    ) {
-        $pesanKesalahan .= 'Semester harus berupa bilangan bulat antara 1 dan 14. ';
-        }
-    }
-    if (trim($email) !=='') {
-        if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-            $pesanKesalahan .= 'Format email tidak valid. ';
-        }
-    if (!in_array($jenisPesan, ['pertanyaan', 'saran'], true)) {
-        $pesanKesalahan .= 'Jenis pesan tidak valid. ';
-    }
-    if (!in_array($prodi, ['SI', 'TI', 'BD'], true)) {
-        $pesanKesalahan .= 'Program studi tidak valid. ';
-    }
-        $minatDiizinkan = ['HTML', 'CSS'];
-
-    if (!is_array($minat)) {
-        $pesanKesalahan .= 'Format pilihan topik tidak valid. ';
-    } else {
-        foreach ($minat as $topik) {
-            if (!in_array($topik, $minatDiizinkan, true)) {
-                $pesanKesalahan .= 'Pilihan topik tidak valid. ';
-            }
-        }
-    }
-    }
-}
+// P12: Mengambil pesan sementara dari session setelah redirect. 
+$errors = $_SESSION["form_errors"] ?? []; 
+$statusValidasi = $_SESSION["status_validasi"] ?? ""; 
+$oldInput = $_SESSION["old_input"] ?? []; 
+ 
+// Menghapus data sementara agar hanya ditampilkan satu kali. 
+unset($_SESSION["form_errors"]); 
+unset($_SESSION["status_validasi"]); 
+unset($_SESSION["old_input"]); 
 
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta
@@ -266,13 +213,15 @@ $semester = 1;
 $ipk = 4.00;
 $statusAktif = true;
 $catatanTambahan = null;
-// Bagian 2: Operator
+
+const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
+const PROFIL_GITHUB = "2622500011-source";
+
 $batasSemester = 8;
 $sisaSemester = $batasSemester - $semester;
 $semesterValid = $semester >= 1 && $semester <= $batasSemester;
 $statusSemester = ($semesterValid && $statusAktif) ? "Sesuai rentang" : "Perlu diperiksa";
-const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
-const PROFIL_GITHUB = "2622500011-source";
+
 // Bagian 3: Percabangan if-elseif-else
 if ($semester < 3) {
     $keteranganSemester = "Semester awal";
@@ -294,34 +243,8 @@ switch ($programStudi) {
             $fokusProgramStudi = "Belum ditemukan";
 }
 
-// P7 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') { 
-  $_SESSION['pesanKesalahan'] = $pesanKesalahan; 
- 
-  $_SESSION['nama'] = $nama; 
-  $_SESSION['email'] = $email; 
-  $_SESSION['semester'] = $semesterForm; 
-  $_SESSION['tanggal'] = $tanggal; 
-  $_SESSION['jenis_pesan'] = $jenisPesan; 
-  $_SESSION['prodi'] = $prodi; 
-  $_SESSION['minat'] = $minat; 
-  $_SESSION['pesan'] = $pesan; 
- 
-  // Mengarahkan kembali browser ke halaman GET. 
-header("Location: index.php#contact"); 
-  exit; 
-}
-
-$pesanKesalahan = $_SESSION['pesanKesalahan'] ?? '';
-
-$nama = $_SESSION['nama'] ?? '';
-$email = $_SESSION['email'] ?? '';
-$semesterForm = $_SESSION['semester'] ?? '';
-$tanggal = $_SESSION['tanggal'] ?? date("Y-m-d");
-$jenisPesan = $_SESSION['jenis_pesan'] ?? '';
-$prodi = $_SESSION['prodi'] ?? '';
-$minat = $_SESSION['minat'] ?? [];
-$pesan = $_SESSION['pesan'] ?? [];
+// P9 
+$teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 ?> 
 <!DOCTYPE html>
 <html lang="id">
@@ -409,6 +332,23 @@ $pesan = $_SESSION['pesan'] ?? [];
                     }
                     ?>
                 </ol>
+
+                 <!-- P9 --> 
+        <h3>Teknologi Web yang Dipelajari</h3> 
+ 
+        <p> 
+          Teknologi pertama yang dipelajari: 
+          <?= bersihkan($teknologiWeb[0]); ?> 
+        </p> 
+ 
+        <p>Daftar teknologi yang dipelajari:</p> 
+ 
+        <ul> 
+          <?php foreach ($teknologiWeb as $teknologi): ?> 
+            <li><?= bersihkan($teknologi); ?></li> 
+          <?php endforeach; ?> 
+        </ul> 
+
                 <h3>Semester (Perulangan while):</h3>
                         <ol>
                             <?php
@@ -424,30 +364,25 @@ $pesan = $_SESSION['pesan'] ?? [];
 
         <section id="contact">
             <h2>Kontak</h2>
-        <?php if ($pesanKesalahan !== ''): ?> 
-            <p class="form-feedback-error"> 
-                <?= htmlspecialchars($pesanKesalahan, ENT_QUOTES, 'UTF-8') ?> 
-            </p>
-        <?php endif; ?> 
             <p>
                 Kunjungi 
                 <a target="_blank" href="https://github.com/<?= PROFIL_GITHUB ?>">profil GitHub saya</a>.
             </p>
 
-    <form id="contactForm" action="index.php" method="post" novalidate>
-
-        <?php if ($pesanKesalahan !== ''): ?>
-        <p class="form-feedback-error">
-            <?= htmlspecialchars($pesanKesalahan, ENT_QUOTES, 'UTF-8') ?>
+            <?php if (count($errors) > 0): ?> 
+        <ul class="form-feedback-error"> 
+          <?php foreach ($errors as $error): ?> 
+            <li><?= bersihkan($error); ?></li> 
+          <?php endforeach; ?> 
+        </ul> 
+      <?php elseif ($statusValidasi !== ""): ?> 
+        <p class="form-feedback-success"> 
+          <?= bersihkan($statusValidasi); ?> 
         </p>
+         <?php endif; ?> 
 
-        <?php
-        unset(
-                $_SESSION['pesanKesalahan']
-            );
-            ?>
-        <?php endif; ?>
-
+    <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" 
+method="post" novalidate> 
         <p id="formFeedback" aria-live="polite"></p>
         <div class="form-group">
             <label for="nama">Nama Lengkap</label><br>
@@ -460,7 +395,8 @@ $pesan = $_SESSION['pesan'] ?? [];
                 placeholder="Masukan nama lengkap"
                 minlength="3"
                 maxlength="50"
-                required>
+                required
+                value="<?= htmlspecialchars($oldInput["nama"] ?? "", ENT_QUOTES, "UTF-8") ?>" /> 
         </div>
 
         <div class="form-group">
@@ -470,7 +406,8 @@ $pesan = $_SESSION['pesan'] ?? [];
             id="email"
             name="email"
             placeholder="nama@email.com"
-            required>
+            required
+            value="<?= htmlspecialchars($oldInput["email"] ?? "", ENT_QUOTES, "UTF-8") ?>" />
         </div>
 
        <div class="form-group">
@@ -481,7 +418,8 @@ $pesan = $_SESSION['pesan'] ?? [];
             name="semester"
             min="1"
             max="14"
-            required>
+            required
+            value="<?= htmlspecialchars($oldInput["semester"] ?? "", ENT_QUOTES, "UTF-8") ?>" /> 
         </div>
         
         <div class="form-group">
@@ -490,24 +428,29 @@ $pesan = $_SESSION['pesan'] ?? [];
             type="date"
             id="tanggal"
             name="tanggal"
-            required>
+            required
+            value="<?= htmlspecialchars($oldInput["tanggal"] ?? "", ENT_QUOTES, "UTF-8") ?>" />
         </div>
 
         <div class="form-group">
             <p>Jenis Pesan</p>
             <input type="radio" id="pertanyaan" name="jenis_pesan"
-                value="pertanyaan" required>
+                value="pertanyaan" required
+                 <?= ($oldInput["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?> /> 
             <label for="pertanyaan">Pertanyaan</label>
             <input type="radio" id="saran" name="jenis_pesan" 
-                value="saran">
+                value="saran"
+                <?= ($oldInput["jenis_pesan"] ?? "") === "saran" ? "checked" : "" ?> />
             <label for="saran">Saran</label>
         </div>
         
         <div class="form-group">
             <p>Topik yang Diminati</p>
-            <input type="checkbox" id="minat-html" name="minat[]" value="HTML">
+            <input type="checkbox" id="minat-html" name="minat[]" value="HTML"
+             <?= in_array("HTML", $oldInput["minat"] ?? [], true) ? "checked" : "" ?> /> 
             <label for="minat-html">HTML</label>
-            <input type="checkbox" id="minat-css" name="minat[]" value="CSS">
+            <input type="checkbox" id="minat-css" name="minat[]" value="CSS"
+             <?= in_array("CSS", $oldInput["minat"] ?? [], true) ? "checked" : "" ?> />
             <label for="minat-css">CSS</label>
         </div>
 
@@ -515,9 +458,9 @@ $pesan = $_SESSION['pesan'] ?? [];
             <label for="prodi">Program Studi</label><br>
             <select class="input-form" id="prodi" name="prodi" required>
                 <option value="">-- Pilih Program Studi --</option>
-                <option value="SI">Sistem Informasi</option>
-                <option value="TI">Teknik Informatika</option>
-                <option value="BD">Bisnis Digital</option>
+                <option value="SI" <?= ($oldInput["prodi"] ?? "") === "SI" ? "selected" : "" ?>>Sistem Informasi</option>
+                <option value="TI" <?= ($oldInput["prodi"] ?? "") === "TI" ? "selected" : "" ?>>Teknik Informatika</option>
+                <option value="BD" <?= ($oldInput["prodi"] ?? "") === "BD" ? "selected" : "" ?>>Bisnis Digital</option>
             </select>
         </div>
 
@@ -528,57 +471,12 @@ $pesan = $_SESSION['pesan'] ?? [];
             name="pesan"
             maxlength="300"
             placeholder="Tulis pesan Anda"
-            required></textarea>
+            required><?= htmlspecialchars($oldInput["pesan"] ?? "", ENT_QUOTES, "UTF-8") ?></textarea>
         </div>
 
         <button type="submit">Kirim</button>
         <button type="reset">Batal</button>
         </form>
-        <?php if (!empty($nama)): ?>
-            <h3>Data yang Diterima Peladen</h3>
-
-            <p>Nama:
-                <?= htmlspecialchars($nama, ENT_QUOTES, 'UTF-8') ?>
-            </p>
-
-            <p>Email:
-                <?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>
-            </p>
-
-            <p>Semester:
-                <?= htmlspecialchars($semesterForm, ENT_QUOTES, 'UTF-8') ?>
-            </p>
-
-            <p>Tanggal kunjungan: 
-                <?= htmlspecialchars($tanggal, ENT_QUOTES, 'UTF-8') ?> 
-            </p> 
- 
-            <p>Jenis pesan: 
-                <?= htmlspecialchars($jenisPesan, ENT_QUOTES, 'UTF-8') ?> 
-            </p> 
- 
-            <p>Program studi: 
-                <?= htmlspecialchars($prodi, ENT_QUOTES, 'UTF-8') ?> 
-            </p>
-
-            <p>Minat:</p> 
- 
-            <?php if (is_array($minat) && count($minat) > 0): ?> 
-                <ul> 
-                    <?php foreach ($minat as $topik): ?> 
-                        <li> 
-                            <?= htmlspecialchars((string) $topik, ENT_QUOTES, 'UTF-8') ?> 
-                        </li> 
-                    <?php endforeach; ?> 
-                </ul> 
-            <?php else: ?> 
-                <p>Tidak ada minat yang dipilih.</p> 
-            <?php endif; ?>
-
-             <p>Pesan:</p>
-             
-             <p><?= nl2br(htmlspecialchars($pesan, ENT_QUOTES, 'UTF-8')) ?></p> 
-        <?php endif; ?> 
 
          <article id="hasilKontak" class="submission-result" aria-live="polite"> 
         <h3>Data Kontak dari Basis Data</h3> 
