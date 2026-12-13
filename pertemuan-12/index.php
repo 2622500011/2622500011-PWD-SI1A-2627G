@@ -164,7 +164,7 @@ mysqli_stmt_bind_param(
   $pesan 
 ); 
 
-  // Menjalankan kueri INSERT. 
+  // Menjalankan kueri INSERT. }
       if (mysqli_stmt_execute($stmt)) { 
         $_SESSION["status_validasi"] = 
           "Data berhasil disimpan ke database."; 
