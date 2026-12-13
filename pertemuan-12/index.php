@@ -25,7 +25,7 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 $errors = []; 
 if ($_SERVER["REQUEST_METHOD"] === "POST") { 
 // Pemrosesan data formulir dilakukan di dalam blok ini. 
-} 
+
 
 // Mengambil data teks dari formulir. 
 $nama = is_string($_POST["nama"] ?? null) 
@@ -149,7 +149,7 @@ $sqlInsert = "INSERT INTO tbl_kontak_nim
               VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
 $stmt = mysqli_prepare($koneksi, $sqlInsert); 
-
+if ($stmt) {
 // Mengikat nilai ke parameter kueri. 
 mysqli_stmt_bind_param( 
   $stmt, 
@@ -193,7 +193,7 @@ mysqli_stmt_bind_param(
     
 header("Location: index.php#contact"); 
   exit; 
-
+}
 // P12: Mengambil pesan sementara dari session setelah redirect. 
 $errors = $_SESSION["form_errors"] ?? []; 
 $statusValidasi = $_SESSION["status_validasi"] ?? ""; 
