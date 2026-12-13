@@ -23,3 +23,4 @@ STATEMENT
 - mengikat parameter kueri INSERT menggunakan MySQLi
 - menjalankan kueri INSERT menggunakan MySQLi
 - mengolah dan memvalidasi pilihan checkbox P12
+- menguji validasi dan normalisasi data formulir P12
