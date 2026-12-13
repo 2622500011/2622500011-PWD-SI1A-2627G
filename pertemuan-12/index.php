@@ -307,7 +307,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $_SESSION['minat'] = $minat; 
   $_SESSION['pesan'] = $pesan; 
  
-  header('Location: index.php'); 
+  // Mengarahkan kembali browser ke halaman GET. 
+header("Location: index.php#contact"); 
   exit; 
 }
 

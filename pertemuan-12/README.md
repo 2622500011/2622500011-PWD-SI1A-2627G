@@ -24,3 +24,7 @@ STATEMENT
 - menjalankan kueri INSERT menggunakan MySQLi
 - menutup statement setelah proses INSERT P12
 - "menguji penyimpanan data dan penanganan INSERT P12
+
+MENERAPKAN PRG, FLASH MESSAGE, DAN OLD INPUT VALUE 
+
+- Menerapkan PRG flash message dan old input P12
