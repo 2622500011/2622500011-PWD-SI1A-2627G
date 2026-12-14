@@ -459,7 +459,7 @@ method="post" novalidate>
                 minlength="3"
                 maxlength="50"
                 required
-                value="<?= htmlspecialchars($oldInput["nama"] ?? "", ENT_QUOTES, "UTF-8") ?>" /> 
+                value="<?= htmlspecialchars($nilaiForm["nama"] ?? "", ENT_QUOTES, "UTF-8") ?>" /> 
         </div>
 
         <div class="form-group">
@@ -470,7 +470,7 @@ method="post" novalidate>
             name="email"
             placeholder="nama@email.com"
             required
-            value="<?= htmlspecialchars($oldInput["email"] ?? "", ENT_QUOTES, "UTF-8") ?>" />
+            value="<?= htmlspecialchars($nilaiForm["email"] ?? "", ENT_QUOTES, "UTF-8") ?>" />
         </div>
 
        <div class="form-group">
@@ -482,7 +482,7 @@ method="post" novalidate>
             min="1"
             max="14"
             required
-            value="<?= htmlspecialchars($oldInput["semester"] ?? "", ENT_QUOTES, "UTF-8") ?>" /> 
+            value="<?= htmlspecialchars($nilaiForm["semester"] ?? "", ENT_QUOTES, "UTF-8") ?>" /> 
         </div>
         
         <div class="form-group">
@@ -492,28 +492,28 @@ method="post" novalidate>
             id="tanggal"
             name="tanggal"
             required
-            value="<?= htmlspecialchars($oldInput["tanggal"] ?? "", ENT_QUOTES, "UTF-8") ?>" />
+            value="<?= htmlspecialchars($nilaiForm["tanggal"] ?? "", ENT_QUOTES, "UTF-8") ?>" />
         </div>
 
         <div class="form-group">
             <p>Jenis Pesan</p>
             <input type="radio" id="pertanyaan" name="jenis_pesan"
                 value="pertanyaan" required
-                 <?= ($oldInput["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?> /> 
+                 <?= ($nilaiForm["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?> /> 
             <label for="pertanyaan">Pertanyaan</label>
             <input type="radio" id="saran" name="jenis_pesan" 
                 value="saran"
-                <?= ($oldInput["jenis_pesan"] ?? "") === "saran" ? "checked" : "" ?> />
+                <?= ($nilaiForm["jenis_pesan"] ?? "") === "saran" ? "checked" : "" ?> />
             <label for="saran">Saran</label>
         </div>
         
         <div class="form-group">
             <p>Topik yang Diminati</p>
             <input type="checkbox" id="minat-html" name="minat[]" value="HTML"
-             <?= in_array("HTML", $oldInput["minat"] ?? [], true) ? "checked" : "" ?> /> 
+             <?= in_array("HTML", $minatForm ?? [], true) ? "checked" : "" ?> /> 
             <label for="minat-html">HTML</label>
             <input type="checkbox" id="minat-css" name="minat[]" value="CSS"
-             <?= in_array("CSS", $oldInput["minat"] ?? [], true) ? "checked" : "" ?> />
+             <?= in_array("CSS", $minatForm ?? [], true) ? "checked" : "" ?> />
             <label for="minat-css">CSS</label>
         </div>
 
@@ -521,9 +521,9 @@ method="post" novalidate>
             <label for="prodi">Program Studi</label><br>
             <select class="input-form" id="prodi" name="prodi" required>
                 <option value="">-- Pilih Program Studi --</option>
-                <option value="SI" <?= ($oldInput["prodi"] ?? "") === "SI" ? "selected" : "" ?>>Sistem Informasi</option>
-                <option value="TI" <?= ($oldInput["prodi"] ?? "") === "TI" ? "selected" : "" ?>>Teknik Informatika</option>
-                <option value="BD" <?= ($oldInput["prodi"] ?? "") === "BD" ? "selected" : "" ?>>Bisnis Digital</option>
+                <option value="SI" <?= ($nilaiForm["prodi"] ?? "") === "SI" ? "selected" : "" ?>>Sistem Informasi</option>
+                <option value="TI" <?= ($nilaiForm["prodi"] ?? "") === "TI" ? "selected" : "" ?>>Teknik Informatika</option>
+                <option value="BD" <?= ($nilaiForm["prodi"] ?? "") === "BD" ? "selected" : "" ?>>Bisnis Digital</option>
             </select>
         </div>
 
@@ -534,7 +534,7 @@ method="post" novalidate>
             name="pesan"
             maxlength="300"
             placeholder="Tulis pesan Anda"
-            required><?= htmlspecialchars($oldInput["pesan"] ?? "", ENT_QUOTES, "UTF-8") ?></textarea>
+            required><?= htmlspecialchars($nilaiForm["pesan"] ?? "", ENT_QUOTES, "UTF-8") ?></textarea>
         </div>
 
         <button type="submit">Kirim</button>
