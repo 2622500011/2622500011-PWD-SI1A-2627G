@@ -144,7 +144,7 @@ $pesan = is_string($_POST["pesan"] ?? null)
     $minat = implode(", ", $minatValid); 
 
   // Menyiapkan kueri INSERT. 
-$sqlInsert = "INSERT INTO tbl_kontak_nim 
+$sqlInsert = "INSERT INTO tbl_kontak_2622500011 
               (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) 
               VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
@@ -495,6 +495,8 @@ method="post" novalidate>
               <p><strong>Topik yang Diminati:</strong> <?= bersihkan($data["minat"]); ?></p> 
               <p><strong>Program Studi:</strong> <?= bersihkan($data["prodi"]); ?></p> 
               <p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p> 
+              <!-- P13 --> 
+               <p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a></p> 
             </section> 
           <?php endforeach; ?> 
         <?php else: ?> 
