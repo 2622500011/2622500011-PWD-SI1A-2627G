@@ -30,45 +30,51 @@ if (isset($_GET["id"])) {
   $idInput = is_string($_GET["id"]) ? trim($_GET["id"]) : ""; 
 
   // Memvalidasi ID sebagai bilangan bulat positif. 
-$idValid = filter_var( 
-  $idInput, 
-  FILTER_VALIDATE_INT, 
-  ["options" => ["min_range" => 1]] 
-); 
+  $idValid = filter_var( 
+    $idInput, 
+    FILTER_VALIDATE_INT, 
+    ["options" => ["min_range" => 1]] 
+  ); 
 
-if ($idValid === false) { 
-  $pesanEdit = "ID data tidak valid."; 
-} else { 
-  // P13: Mengambil satu record berdasarkan ID. 
-$sqlEdit = "SELECT * FROM tbl_kontak_2622500011 WHERE id = ?"; 
-} 
+  if ($idValid === false) { 
+    $pesanEdit = "ID data tidak valid."; 
+  } else { 
+    // P13: Mengambil satu record berdasarkan ID. 
+    $sqlEdit = "SELECT * FROM tbl_kontak_2622500011 WHERE id = ?"; 
 
-if (!$stmtEdit) { 
-  $pesanEdit = "Kueri pengambilan data gagal disiapkan."; 
-} else { 
-    mysqli_stmt_bind_param($stmtEdit, "i", $idValid); 
+    // F.2 - Menyiapkan Statement
+    $stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
 
-if (!mysqli_stmt_execute($stmtEdit)) { 
-  $pesanEdit = "Kueri pengambilan data gagal dijalankan."; 
-} else { 
-  $hasilEdit = mysqli_stmt_get_result($stmtEdit); 
-} 
+    if (!$stmtEdit) { 
+      $pesanEdit = "Kueri pengambilan data gagal disiapkan."; 
+    } else { 
+      // F.3
+      mysqli_stmt_bind_param($stmtEdit, "i", $idValid); 
 
-if ($hasilEdit === false) { 
-$pesanEdit = "Hasil pengambilan data gagal dibaca."; 
-} else { 
-// Mengambil dan memeriksa record. 
-$dataEdit = mysqli_fetch_assoc($hasilEdit); 
-if ($dataEdit === null) { 
-$pesanEdit = "Data dengan ID tersebut tidak ditemukan."; 
-} else { 
-$pesanEdit = "Data berhasil ditemukan."; 
-} 
-mysqli_free_result($hasilEdit); 
-} 
-  // Pengikatan parameter dan eksekusi statement. 
-} 
-mysqli_stmt_close($stmtEdit); 
+      // F.4
+      if (!mysqli_stmt_execute($stmtEdit)) { 
+        $pesanEdit = "Kueri pengambilan data gagal dijalankan."; 
+      } else { 
+        $hasilEdit = mysqli_stmt_get_result($stmtEdit); 
+
+        // F.5
+        if ($hasilEdit === false) { 
+          $pesanEdit = "Hasil pengambilan data gagal dibaca."; 
+        } else { 
+          // Mengambil dan memeriksa record. 
+          $dataEdit = mysqli_fetch_assoc($hasilEdit); 
+          if ($dataEdit === null) { 
+            $pesanEdit = "Data dengan ID tersebut tidak ditemukan."; 
+          } else { 
+            $pesanEdit = "Data berhasil ditemukan."; 
+          } 
+          mysqli_free_result($hasilEdit); 
+        } 
+      } 
+      // F.6
+      mysqli_stmt_close($stmtEdit); 
+    } 
+  } 
 } 
 
 // P12 : Mengambil dan memvalidasi data formulir 
@@ -444,10 +450,8 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
         </p>
          <?php endif; ?> 
 
-    <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>" 
-  <?= !$modeEdit ? 'data-validation="contact"' : '' ?> 
-  action="index.php" method="post" novalidate 
-  <?= $modeEdit ? 'onsubmit="return false;"' : '' ?>> 
+    <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" 
+method="post" novalidate <?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
         <p id="formFeedback" aria-live="polite"></p>
         <div class="form-group">
             <label for="nama">Nama Lengkap</label><br>
