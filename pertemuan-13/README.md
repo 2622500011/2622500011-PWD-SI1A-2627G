@@ -16,12 +16,15 @@ Tidak ada.
 
 ## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan 
 **Lokasi direktori proyek:** 
+
 `C: \laragon \www\2622500011-PWD-SI1A-2627G\pertemuan-13\` 
  
 **Hasil pemeriksaan struktur direktori:** 
+
  - `index.php`: [Sesuai] - `fungsi.php`: [Tersedia] - `koneksi.php`: [Tersedia] - `script.js`: [Tersedia] - `style.css`: [Tersedia] - `README.md`: [Tersedia] - `db_pwd_nim.sql`: [Tersedia] - Direktori `img/` dan berkas `foto-profil.jpg`: [Tersedia] 
  
 **Hasil pemeriksaan layanan:** 
+
  - Apache: [Berjalan] - MySQL: [Berjalan] 
  
 **Alamat aplikasi P13:** 
@@ -29,6 +32,7 @@ Tidak ada.
 `http://localhost/2622500011-PWD-SI1A-2627G/pertemuan-13/` 
  
 **Hasil pengujian aplikasi:** 
+
  - Halaman utama: [Dapat diakses] - Tampilan profil dan navigasi: [Sesuai] - Formulir Kontak: [Dapat ditampilkan] - Penyajian data kontak: [Data berhasil ditampilkan] 
  
 **Catatan hasil pemeriksaan:** 
@@ -66,7 +70,8 @@ Catatan: Tidak ada kendala .
 | 9 | Dipilih | `id=9` | [Sesuai] | 
 | 10 | Dipilih | `id=10` | [Sesuai] | 
  
-**Contoh URL yang dihasilkan:** 
+**Contoh URL yang dihasilkan:**
+
  - Record ID 9: `index.php?id=9#contact` - Record ID 10: `index.php?id=10#contact` 
  
 **Catatan hasil pengujian:** 
@@ -90,6 +95,7 @@ Tidak ada .
 | `0`          | Di bawah batas minimal 1 | [Ditolak]       | 
  
 **Contoh URL yang diuji:** 
+
  - ID valid: `index.php?id=9#contact` - ID tidak valid: `index.php?id=abc#contact` - ID tidak valid: `index.php?id=0#contact` 
  
 **Catatan hasil pengujian:** 
@@ -114,6 +120,7 @@ SELECT * FROM tbl_kontak_2622500011 WHERE id = ?
 ``` 
  
 ### 2. Penggunaan MySQLi Prepared Statement 
+
  - `mysqli_prepare()`: menyiapkan statement SELECT. - `mysqli_stmt_bind_param()`: mengikat parameter ID menggunakan tipe `i` (integer). - `mysqli_stmt_execute()`: menjalankan statement. - `mysqli_stmt_get_result()`: mengambil hasil kueri. - `mysqli_fetch_assoc()`: mengambil satu record dalam bentuk larik asosiatif. - `mysqli_free_result()`: melepaskan hasil kueri. - `mysqli_stmt_close()`: menutup statement. 
  
 ### 3. Penanganan Kondisi 
@@ -155,9 +162,11 @@ Tidak ada .
 | `$oldInput`        | Mempertahankan masukan sebelumnya pada formulir tambah     | 
  
 **Hasil pemeriksaan kode:** 
+
  - Kode pengambilan `$oldInput` dari session: [Tetap tersedia] - Deklarasi `$modeEdit`: [Sesuai] - Deklarasi `$recordDitemukan`: [Sesuai] - Penentuan `$nilaiForm`: [Sesuai] 
  
-**Catatan hasil pemeriksaan:** 
+**Catatan hasil pemeriksaan:**
+
 - sumber nilai formulir telah dibedakan antara data record hasil SELECT dan old input.
  
 **Status pemeriksaan:** [Sesuai] 
@@ -177,6 +186,7 @@ $minatForm = $recordDitemukan
 ``` 
  
 **Hasil pemeriksaan kode:** 
+
  - Sumber data mode edit: `$dataEdit["minat"]` - Pemisah data: koma (`,`) - Fungsi pemisah teks: `explode()` - Fungsi penghapus spasi: `array_map("trim", ...)` - Sumber data mode tambah: `$oldInput["minat"]` 
  
 **Contoh perubahan data:** 
@@ -208,6 +218,7 @@ Tidak ada .
 | Pesan    | `$nilaiForm["pesan"]`    | `bersihkan()`       | 
  
 **Hasil pemeriksaan kode:** 
+
  - Input nama: [Sesuai] - Input email: [Sesuai] - Input semester: [Sesuai] - Input tanggal: [Sesuai] - Textarea pesan: [Sesuai] 
  
 **Catatan hasil pemeriksaan:** 
@@ -223,6 +234,7 @@ Tidak ada .
 ## G.4 Pengujian Prefill Radio, Checkbox, dan Select 
  
 **Data pilihan pada record yang diuji:** 
+
  - ID record: [Isi ID record] - Jenis pesan: [Pertanyaan/Saran] - Minat: [Isi pilihan minat] - Program studi: [Sistem Informasi/Teknik Informatika/Bisinis Digital] 
  
 **Hasil pemeriksaan formulir edit:** 
@@ -246,3 +258,31 @@ Tidak ada .
 **Catatan kendala:** 
  
 Tidak ada . 
+
+## G.5 Pengujian Mode Formulir Tambah dan Edit
+ 
+### 1. Mode Tambah 
+- Tombol Kirim: [Ditampilkan]
+- Tombol Batal: [Ditampilkan] 
+- Validasi JavaScript: [Berfungsi/Tidak berfungsi] 
+### 2. Mode Edit 
+- Data awal formulir: [Sesuai] 
+- Tombol Kirim: [Ditampilkan] 
+- Tombol Batal: [Ditampilkan] 
+- Keterangan penyimpanan perubahan P14: [Ditampilkan] 
+- Pengiriman formulir edit: [Dicegah] 
+
+**Catatan hasil pengujian:**
+
+- formulir tambah tetap berfungsi dan formulir edit hanya digunakan untuk menampilkan data awal.
+
+**Batas implementasi P13:** 
+
+Formulir edit belum memiliki mekanisme penyimpanan perubahan. Operasi UPDATE akan dikembangkan 
+pada P14.
+
+**Status pengujian:** [Berhasil] 
+
+**Catatan kendala:** 
+
+Tidak ada. 
