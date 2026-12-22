@@ -110,4 +110,28 @@ http://localhost/2622500011-PWD-SI1A-2627G/pertemuan-14/index.php
  
 **Catatan kendala:** 
  
-Tidak ada . 
+Tidak ada .
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak 
+ - Nama basis data: `db_pwd_2622500011` 
+ - Nama tabel: `tbl_kontak_2622500011` 
+ - Atribut primary key: `id` 
+ - Tipe data `id`: `INT` 
+ - `AUTO_INCREMENT`: [Ya] 
+ - Jumlah record saat pemeriksaan: [2] - Record yang tersedia untuk pengujian: [2] 
+ 
+**Hasil pemeriksaan:** 
+ - Basis data tersedia: [Ya] 
+ - Tabel kontak tersedia: [Ya] 
+ - Struktur atribut sesuai: [Ya] 
+ - Primary key dan `AUTO_INCREMENT` sesuai: [Ya]
+ - Record kontak tersedia : [Ya] 
+ 
+**Catatan hasil pemeriksaan:** 
+ 
+basis data, struktur tabel, dan record yang tersedia berjalan dengan baik . 
+ 
+**Status pemeriksaan:** [Berhasil] 
+ 
+**Catatan kendala:** 
+tidak ada .
