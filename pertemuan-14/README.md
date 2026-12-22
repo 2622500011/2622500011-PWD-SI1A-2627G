@@ -183,3 +183,18 @@ formulir pada mode tambah dan edit berjalan dengan baik .
  
 **Status pemeriksaan:** 
 [Selesai] 
+
+## D.2 Mengaktifkan Pengiriman Formulir Edit 
+ - Berkas: `index.php` 
+ - Lokasi perubahan: Elemen pembuka `#contactForm` 
+ - Metode pengiriman: `POST` 
+ - Atribut `onsubmit="return false;"`: [Sudah dihapus] 
+ 
+**Hasil pemeriksaan aktual:** 
+ 
+berjalan dengan baik .
+ 
+**Status:** [Belum selesai] 
+ 
+**Catatan:** Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key akan ditambahkan 
+pada tahap berikutnya. 
