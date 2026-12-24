@@ -436,3 +436,16 @@ pemeriksaan kueri UPDATE dan kesesuaian atributnya dengan struktur tabel berjala
  pemeriksaan kode persiapan statement berjalan dengan baik.
  
 **Status:** [Selesai] 
+
+## G.4 Pengikatan Parameter UPDATE 
+ - Fungsi: `mysqli_stmt_bind_param()` 
+ - Statement: `$stmtUpdate` 
+ - String tipe: `ssisssssi` 
+ - Jumlah parameter: 9 
+ - Primary key: `$idUpdate` 
+ 
+**Hasil pemeriksaan aktual:** 
+ 
+  pemeriksaan jumlah placeholder, urutan variabel, dan tipe parameter berjalan dengan baik .
+ 
+**Status:** [Selesai] 
