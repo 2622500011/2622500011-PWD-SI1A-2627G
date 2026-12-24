@@ -167,7 +167,7 @@ $oldInput = [
     unset($_SESSION["status_validasi"]); 
   }  elseif ($aksiForm === "update") { 
   // Memastikan primary key valid benar-benar menunjuk record yang ada. 
-$sqlCek = "SELECT id FROM tbl_kontak_nim WHERE id = ?"; 
+$sqlCek = "SELECT id FROM tbl_kontak_2622500011 WHERE id = ?"; 
 $stmtCek = mysqli_prepare($koneksi, $sqlCek); 
 $recordAda = false; 
  
@@ -183,11 +183,19 @@ if ($stmtCek) {
  
   mysqli_stmt_close($stmtCek); 
 } 
+ if (!$recordAda) { 
+  $_SESSION["form_errors"] = ["Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa."]; 
+  $_SESSION["old_input"] = $oldInput; 
+}  else { 
+  $minat = implode(", ", $minatValid);
+   $sqlUpdate = "UPDATE tbl_kontak_2622500011 SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = 
+?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";  
 } 
   
-  else { 
+ } else { 
     // Menggabungkan pilihan minat menjadi satu teks. 
     $minat = implode(", ", $minatValid); 
+  
 
   // Menyiapkan kueri INSERT. 
 $sqlInsert = "INSERT INTO tbl_kontak_2622500011 
