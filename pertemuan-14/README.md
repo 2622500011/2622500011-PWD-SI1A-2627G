@@ -463,3 +463,22 @@ pemeriksaan kueri UPDATE dan kesesuaian atributnya dengan struktur tabel berjala
  pemeriksaan struktur eksekusi dan penanganan hasil UPDATE berjalan dengan baik .
  
 **Status:** [Selesai] 
+
+## G.6 Penanganan Hasil dan Kegagalan UPDATE 
+**Hasil pemeriksaan kode:** 
+- Record tidak ditemukan atau tidak dapat diperiksa: [Ditangani] 
+- Kueri UPDATE gagal disiapkan: [Ditangani] 
+- Eksekusi UPDATE gagal: [Ditangani] 
+- Eksekusi UPDATE berhasil: [Ditangani] 
+- Nilai masukan dipertahankan ketika gagal: [Ya] 
+- Statement ditutup: [Ya] 
+- Kode CREATE P13 tetap dipertahankan: [Ya] 
+
+**Catatan hasil pemeriksaan:** 
+ pemeriksaan aktual struktur cabang UPDATE dan CREATE berjalan dengan baik .
+
+**Status:** 
+[Selesai] 
+
+**Catatan kendala:** 
+Tidak ada . 

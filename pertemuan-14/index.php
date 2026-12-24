@@ -214,6 +214,9 @@ if ($stmtCek) {
   } 
  
   mysqli_stmt_close($stmtUpdate); 
+}  else { 
+  $_SESSION["form_errors"] = ["Kueri UPDATE gagal disiapkan."]; 
+  $_SESSION["old_input"] = $oldInput; 
 } 
 } 
   
