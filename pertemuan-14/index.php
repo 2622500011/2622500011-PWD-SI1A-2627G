@@ -189,7 +189,8 @@ if ($stmtCek) {
 }  else { 
   $minat = implode(", ", $minatValid);
    $sqlUpdate = "UPDATE tbl_kontak_2622500011 SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = 
-?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";  
+?, minat = ?, prodi = ?, pesan = ? WHERE id = ?"; 
+   $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);  
 } 
   
  } else { 

@@ -424,3 +424,15 @@ Tidak ada .
 pemeriksaan kueri UPDATE dan kesesuaian atributnya dengan struktur tabel berjalan dengan baik . 
  
 **Status:** [Selesai] 
+
+## G.3 Persiapan Kueri UPDATE 
+ - Fungsi: `mysqli_prepare()` 
+ - Koneksi: `$koneksi` 
+ - Kueri: `$sqlUpdate` 
+ - Variabel statement: `$stmtUpdate` 
+ 
+**Hasil pemeriksaan aktual:** 
+
+ pemeriksaan kode persiapan statement berjalan dengan baik.
+ 
+**Status:** [Selesai] 
