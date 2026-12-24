@@ -286,3 +286,22 @@ Tidak ada .
  
 **Status:** [Selesai] 
 
+## E.4 Pemeriksaan Penanganan Permintaan Tidak Valid 
+ 
+**Hasil pemeriksaan kode:** 
+ - Aksi formulir tidak valid: [Ditangani] 
+ - Primary key tidak valid: [Ditangani] 
+ - Pesan kesalahan disimpan melalui session: [Ya] 
+ - Redirect dilakukan: [Ya] 
+ - Pemrosesan dihentikan menggunakan `exit`: [Ya] 
+ - Urutan pemeriksaan: [Sesuai] 
+ 
+**Catatan hasil pemeriksaan:** 
+ 
+struktur blok POST berjalan dengan baik . 
+ 
+**Status:** [Selesai] 
+ 
+**Catatan kendala:** 
+ 
+Tidak ada.
