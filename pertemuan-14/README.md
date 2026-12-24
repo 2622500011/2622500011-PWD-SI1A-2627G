@@ -449,3 +449,17 @@ pemeriksaan kueri UPDATE dan kesesuaian atributnya dengan struktur tabel berjala
   pemeriksaan jumlah placeholder, urutan variabel, dan tipe parameter berjalan dengan baik .
  
 **Status:** [Selesai] 
+
+## G.5 Eksekusi Kueri UPDATE 
+ - Fungsi eksekusi: `mysqli_stmt_execute()` 
+ - Statement: `$stmtUpdate` 
+ - Pesan keberhasilan: `$_SESSION["status_validasi"]` 
+ - Pesan kegagalan: `$_SESSION["form_errors"]` 
+ - Pemertahanan nilai masukan: `$_SESSION["old_input"]` 
+ - Penutupan statement: `mysqli_stmt_close()` 
+ 
+**Hasil pemeriksaan aktual:** 
+ 
+ pemeriksaan struktur eksekusi dan penanganan hasil UPDATE berjalan dengan baik .
+ 
+**Status:** [Selesai] 
