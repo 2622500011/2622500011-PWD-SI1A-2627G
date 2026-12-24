@@ -482,3 +482,16 @@ pemeriksaan kueri UPDATE dan kesesuaian atributnya dengan struktur tabel berjala
 
 **Catatan kendala:** 
 Tidak ada . 
+
+## H.1 Memahami Pola PRG 
+-Metode pengiriman formulir: POST 
+- Metode setelah redirect: GET
+- Fungsi redirect: `header()` 
+- Penghentian pemrosesan: `exit` 
+- Penyimpanan pesan sementara: Session 
+
+**Hasil pemeriksaan aktual:** 
+ pemeriksaan alur POST, redirect, dan GET pada kode berjalan dengan baik .
+
+**Status:** 
+[Selesai] 
