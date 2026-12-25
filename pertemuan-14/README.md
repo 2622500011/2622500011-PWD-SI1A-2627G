@@ -608,3 +608,29 @@ tidak ada .
 
 **Catatan kendala:** 
 Tidak ada .
+
+## I.4 Pengujian Pemertahanan Nilai Formulir 
+
+**Data record yang diuji:** 
+- ID record: [3] 
+- Nama: [3] 
+**Hasil pengujian:** 
+| Elemen formulir      | Hasil tampilan        | 
+| -------------------- | --------------------- | 
+| Nama                 | [Sesuai]              | 
+| Email                | [Sesuai]              | 
+| Semester             | [Sesuai]              | 
+| Tanggal              | [Sesuai]              | 
+| Radio jenis pesan    | [Sesuai]              | 
+| Checkbox minat       | [Sesuai]              | 
+| Select program studi | [Sesuai]              | 
+| Pesan                | [Sesuai]              |
+
+**Catatan hasil pengujian:** 
+nilai masukan yang dikirim sebelum validasi gagal berhasil ditampilkan kembali.
+
+**Status pengujian:** 
+[Berhasil] 
+
+**Catatan kendala:** 
+Tidak ada .
