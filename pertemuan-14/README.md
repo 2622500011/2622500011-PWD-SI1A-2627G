@@ -593,3 +593,18 @@ Tidak ada .
 
 **Catatan kendala:** 
 tidak ada .
+
+## I.3 Penentuan Sumber Nilai Formulir 
+**Hasil pemeriksaan kode:** 
+- `$nilaiForm` menggunakan `$dataEdit` ketika record ditemukan dan tidak terdapat old input: [Sesuai] 
+- `$nilaiForm` menggunakan `$oldInput` ketika old input tersedia: [Sesuai] 
+- `$minatForm` menggunakan sumber nilai yang sesuai: [Sesuai] 
+
+**Catatan hasil pemeriksaan:** 
+ pemeriksaan aktual terhadap penentuan sumber nilai formulir berjalan dengan baik .
+
+**Status pemeriksaan:** 
+[Sesuai] 
+
+**Catatan kendala:** 
+Tidak ada .
