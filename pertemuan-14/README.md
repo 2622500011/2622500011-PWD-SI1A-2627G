@@ -514,3 +514,17 @@ Tidak ada .
  
 Tidak ada .
 
+
+## H.3 Pemertahanan Konteks Edit 
+
+**Hasil pemeriksaan kode:** 
+- Kondisi kegagalan UPDATE: [Sesuai] 
+- Primary key disertakan pada tujuan redirect ketika gagal: [Ya] 
+- Tujuan redirect ketika gagal: `index.php?id={id}#contact` 
+- Tujuan redirect ketika berhasil: `index.php#contact`
+
+**Catatan hasil pemeriksaan:** 
+ pemeriksaan aktual terhadap kondisi redirect berjalan dengan baik .
+
+**Status:** 
+[Selesai] 
