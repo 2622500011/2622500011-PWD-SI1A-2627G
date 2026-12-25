@@ -559,3 +559,20 @@ Tidak ada .
 
 **Catatan kendala:** 
 Tidak ada .
+
+## I.1 Penyimpanan Nilai Masukan ke Session 
+
+**Hasil pemeriksaan kode:** 
+- Validasi gagal: [Tersedia] 
+- Record tidak ditemukan: [Tersedia] 
+- Kueri UPDATE gagal disiapkan: [Tersedia] 
+- Eksekusi UPDATE gagal: [Tersedia] 
+
+**Catatan hasil pemeriksaan:** 
+pemeriksaan aktual terhadap penyimpanan $oldInput ke dalam session berjalan dengan baik .
+
+**Status pemeriksaan:** 
+[Sesuai] 
+
+**Catatan kendala:** 
+Tidak ada .
