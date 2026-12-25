@@ -709,4 +709,26 @@ Kondisi penampilan: `if (!$blokirForm)`
 **Catatan hasil pengujian:** 
 berjalan dengan baik .
 
-**Status:** [Selesai] 
+**Status:** [Selesai]
+
+## J.4 Memverifikasi Hasil UPDATE melalui READ 
+ 
+**Data record yang diuji:** 
+ - ID record: [Isi ID record] 
+ - Nama sebelum UPDATE: [Isi nama awal] 
+ - Nama setelah UPDATE: [Isi nama hasil perubahan] 
+ 
+**Hasil pengujian:** 
+ - Proses UPDATE: [Berhasil] 
+ - Pesan keberhasilan: [Ditampilkan]
+ - Data terbaru pada READ: [Ditampilkan] 
+ - Kesesuaian data hasil READ: [Sesuai] 
+ 
+**Catatan hasil pengujian:** 
+ [berjalan dengan baik.
+ 
+**Status:** [Berhasil] 
+ 
+**Catatan kendala:** 
+ 
+Tidak ada . 
