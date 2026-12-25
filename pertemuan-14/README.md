@@ -634,3 +634,25 @@ nilai masukan yang dikirim sebelum validasi gagal berhasil ditampilkan kembali.
 
 **Catatan kendala:** 
 Tidak ada .
+
+## I.5 Pengujian Primary Key dan Record Tidak Ditemukan 
+
+**Hasil pengujian primary key tidak valid:** 
+- ID yang diuji: [3] 
+- Pesan kesalahan: [Ditampilkan] 
+- Formulir: [Diblokir] 
+
+**Hasil pengujian record tidak ditemukan:**
+ - ID yang diuji: [3]
+ - Pesan kesalahan: [Ditampilkan]
+ - Formulir edit: [Ditampilkan]
+ - Tombol Simpan Perubahan: [Ditampilkan] 
+
+**Catatan hasil pengujian:** 
+ hasil aktual untuk kedua kondisi pengujian baik .
+
+**Status pengujian:** 
+[Berhasil] 
+
+**Catatan kendala:** 
+Tidak ada . 
