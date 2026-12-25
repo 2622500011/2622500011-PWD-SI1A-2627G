@@ -576,3 +576,20 @@ pemeriksaan aktual terhadap penyimpanan $oldInput ke dalam session berjalan deng
 
 **Catatan kendala:** 
 Tidak ada .
+
+## I.2 Pengambilan Nilai Masukan dari Session 
+
+**Hasil pemeriksaan kode:** 
+- Pengambilan `$oldInput`: [Sesuai] 
+- Deklarasi `$hasOldInput`: [Sesuai] 
+- Penghapusan `$_SESSION["old_input"]`: [Sesuai] 
+-Urutan penempatan kode: [Sesuai]
+
+**Catatan hasil pemeriksaan:** 
+ pemeriksaan aktual berjalan dengan baik .
+
+**Status pemeriksaan:** 
+[Sesuai] 
+
+**Catatan kendala:** 
+tidak ada .
