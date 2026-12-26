@@ -104,7 +104,7 @@ if ($aksiForm === "hapus") {
        unset($_SESSION["status_validasi"], $_SESSION["old_input"]); 
   } else { 
    $sqlDelete = "DELETE FROM tbl_kontak_nim WHERE id = ?"; 
-$stmtDelete = mysqli_prepare($koneksi, $sqlDelete); 
+   $stmtDelete = mysqli_prepare($koneksi, $sqlDelete); 
  
 if (!$stmtDelete) { 
   $_SESSION["form_errors"] = ["Kueri DELETE gagal disiapkan."]; 
